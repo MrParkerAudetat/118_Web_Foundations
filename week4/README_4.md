@@ -20,3 +20,12 @@ This program defines a function (getRoundStatus), that takes the number of round
 This program is not apart of my project because it is not something I plan on using in my project so I decided to make it it's own separate website that is not related to the project.
 
 ## Instructor's Feedback
+
+### Quality Work
+- `getRoundStatus` uses its parameters in a clear decision and provides a fallback result, so the function returns a meaningful message for both outcomes.
+- Your README explains how you evaluated AI suggestions, renamed parameters, corrected the missing fallback, and checked your understanding. That makes your learning process visible.
+
+### Suggested Improvements
+- Add the required second function from the refinement step; the submitted script currently defines only `getRoundStatus`.
+- Add the 2–3 sentence reflection about what felt different from HTML/CSS and what helped you understand programming.
+- Rename the README's “JSON File” heading to “JavaScript File” and remove the obsolete commented-out condition after the return so the current logic is easier to follow.
