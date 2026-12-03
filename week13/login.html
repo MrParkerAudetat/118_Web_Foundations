@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Home - Personal Dashboard</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+    <header class="site-header">
+    <h1>Home</h1>
+    <nav class="nav-list">
+        <a href="home.html">Home</a>
+        <a href="hobbies_and_interests.html">Hobbies and Interests</a>
+        <a href="pets.html">Pets</a>
+        <a href="questions.html">Questions</a>
+    </nav>
+    </header>
+    <main class="page">
+        <div class="panel">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username">
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password">
+
+                <button type="submit">Login</button>
+            </form>
+            <p id="loginMessage"></p>
+        </div>
+    </main>
+    <script src="script.js"></script>
+    </body>
+</html>
