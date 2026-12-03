@@ -34,4 +34,13 @@ I worked with AI to identify friction points in my project and get CSS suggestio
 Only home.html, script.js, and styles.css got updated. The other pages will get updated at a later point but before the final submission date.
 
 
-## Intructor Feedback
+## Instructor Feedback
+
+### Quality Work
+- You identified usability issues in the heading, button label, status message, and mobile navigation, then documented the changes and their intended benefit.
+- The responsive CSS stacks the navigation and reduces the heading size on narrow screens; at a 390px viewport, the Questions heading fit and the navigation was vertical.
+- The delayed section chooser and name feedback still work; browser checks confirmed both name outcomes and the chosen-section emphasis.
+
+### Suggested Improvements
+- Correct the main-content landmarks: `questions.html` has a closing `</main>` without an opening one, while `home.html` opens a second `<main>` inside the first. Use one `<main>` per page and keep the footer inside the body.
+- You noted that scrolling on mobile still feels long. Consider a small navigation or content adjustment in a future refinement, while keeping the page easy to scan.
