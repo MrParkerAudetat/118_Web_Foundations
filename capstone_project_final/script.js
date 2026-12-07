@@ -18,26 +18,32 @@ async function fetchWeather(city) {
 
 }
 
-searchCityForm.addEventListener("submit", async (event) => {
+let currentCity = null;
+
+async function loadCity(city) {
+    searchMessage.textContent = `Searching for weather in ${city}...`;
+    try {
+        const weatherData = await fetchWeather(city);
+        renderWeather(weatherData);
+        const forecastData = await fetchForecast(city);
+        renderForecast(groupForecastByDate(forecastData));
+        currentCity = weatherData.name;
+        searchMessage.textContent = "";
+    } catch (error) {
+        searchMessage.textContent = `Error: ${error.message}`;
+        console.error(error);
+    }
+}
+
+searchCityForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const city = cityInput.value.trim();
     if (city.length < 2) {
         searchMessage.textContent = "Please enter at least 2 characters.";
         return;
+    
     }
-    searchMessage.textContent = `Searching for weather in ${city}...`;
-    try {
-        const weatherData = await fetchWeather(city);
-        // console.log(weatherData);
-        renderWeather(weatherData);
-        const forecastData = await fetchForecast(city);
-        const dailyForecast = groupForecastByDate(forecastData);
-        renderForecast(dailyForecast);
-        searchMessage.textContent = "";
-    } catch (error) {
-        searchMessage.textContent = `error: ${error.message}`;
-        console.error(error);
-    }
+    loadCity(city);
 });
 
 function renderWeather(weatherData) {
@@ -128,3 +134,67 @@ function renderForecast(dailyForecast) {
         forecastCards.appendChild(card);
     });
 }
+
+const FAVORITES_KEY = "favorites";
+
+let favorites = JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
+
+function saveFavorites() {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+}
+
+function renderFavorites() {
+    const list = document.querySelector("#favoritesList");
+    list.innerHTML = "";
+    favorites.forEach((city) => {
+        const item = document.createElement("li");
+        item.textContent = city;
+        list.appendChild(item);
+        // Maybe add the 3 lines above?
+
+        if (favorites.length === 0) {
+            const noFavorites = document.createElement("li");
+            noFavorites.textContent = "No favorites added. Add some by clicking the star icon next to a city you want to favorite.";
+            list.append(noFavorites)
+            return;
+        }
+
+        favorites.forEach((city) => {
+            const item = document.createElement("li");
+
+            const openButton = document.createElement("button");
+            openButton.type = "button";
+            openButton.textContent = city;
+            openButton.addEventListener("click", () => loadCity(city));
+
+            const removeButton = document.createElement("button");
+            removeButton.type = "button";
+            removeButton.textContent = "X";
+            removeButton.setAttribute("aria-label", `Remove ${city} from favorites`);
+            removeButton.addEventListener("click", () => {
+                favorites = favorites.filter((favorite) => favorite !== city);
+                saveFavorites();
+                renderFavorites();
+            })
+        })
+
+        item.append(openButton, removeButton);
+        list.append(item);
+    });
+}
+
+document.querySelector("#addFavoritesButton").addEventListener("click", () => {
+    if (!currentCity) {
+        searchMessage.textContent = "No city selected to add to favorites. Search for a city first.";
+        return;
+    }
+    if (favorites.includes(currentCity)) {
+        searchMessage.textContent = `${currentCity} is already in your favorites list.`;
+        return;
+    }
+    favorites.push(currentCity);
+    saveFavorites();
+    renderFavorites();
+});
+
+renderFavorites();
