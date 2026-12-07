@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Weather Dashboard</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="config.js" defer></script>
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+    <header class ="site-header">
+    <h1>Weather Dashboard</h1>
+    <div class="controls">
+        <button id="darkModeToggle">🌙 Dark Mode</button>
+        <button id="refreshWeather">🔄 Refresh Weather</button>
+        <button id="settingsBtn">⚙️ Settings</button>
+    </div>
+    </header>
+    <main class="dashboard-layout">
+    <div class="weather-content">
+        <form class="search-city" id="searchCity">
+        <label for="cityInput">Search for a city:</label>
+    <input 
+        id="cityInput" name="city"
+        type="text" placeholder="Madison, Milwaukee..."
+        required
+        minlength="2"
+    >
+        <button id="searchBtn">Search</button>
+    </form>
+    <p id="searchMessage" role="status" aria-live="polite"></p>
+
+    <section id="current-weather" aria-labelledby="currentWeatherHeading">
+        <h2 id="currentWeatherHeading">Current Weather</h2>
+        <p id="weatherCity">City not found</p>
+        <p id="weatherTemperature">--</p>
+        <p id="weatherCondition">Condition not available</p>
+    </section>
+
+    <section id="forecast" aria-labelledby="forecastHeading">
+        <h2 id="forecastHeading">Upcoming Forecast</h2>
+        <div class="forecast-cards" id="forecastCards">
+            <p>No forecast available. Search for a city to see the forecast.</p>
+        </div>
+    </section>
+    </div>
+
+    <aside id="favorites" aria-labelledby="favoritesHeading">
+        <h2 id="favoritesHeading">Favorite Cities</h2>
+        <ul id="favoriteCities">
+            <li>No favorite cities listed. Tap the star icon on a city to add it to favorites.</li>
+        </ul>
+    </aside>
+</main>
+
+
+    </body>
+</html>
