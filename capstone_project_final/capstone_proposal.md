@@ -16,7 +16,7 @@ Check the weather in the local area and other saved cities.
 
 ## Required pages/views/sections:
 
-1. Home/Dashboard - main weather display for selected city with current conditions and 7-day forecast
+1. Home/Dashboard - main weather display for selected city with current conditions and ~~7-day~~ 5-day forecast
 
 2. City list/Favorites panel - quick access to saved/favorite cities
 
@@ -24,9 +24,9 @@ Check the weather in the local area and other saved cities.
 
 ## Required features:
 
-1. Real API integration (OpenWeather) for current weather and 7-day forecast
+1. Real API integration (OpenWeather) for current weather and ~~7-day~~ 5-day forecast
 
-2. Search for cities and display current weather plus 7-day forecast
+2. Search for cities and display current weather plus ~~7-day~~ 5-day forecast
 
 3. Add/remove cities from favorites list with localStorage persistence
 
@@ -42,11 +42,15 @@ Check the weather in the local area and other saved cities.
 
 4. Recently searched cities list.
 
-5. Status messages when adding/removing favorites ("Adding city to favorites...", "Removing city from favorites...")
+5. Status messages when adding/removing favorites ("Adding city to favorites...", "Removing city from favorites...").
 
 6. Ability to use the enter or tab key.
 
-## Out of scope:
+7. Humidity.
+
+8. Wind speed.
+
+## Features for Future Iterations:
 
 1. Real time weather tracking.
 
@@ -56,14 +60,16 @@ Check the weather in the local area and other saved cities.
 
 4. Weather alerts.
 
+5. 7-day forecast (requires payment information to access full 7-day week API)
+
 ## HTML structure plan: 
 
 * Header with logo
 
 * search bar to add new cities
 
-* main content area showing current weather for selected city with current conditions (temperature, humidity, wind speed, etc.)
-* 7-day forecast cards below.
+* main content area showing current weather for selected city with current conditions (temperature, humidity, ~~wind speed~~, etc.)
+* ~~7-day~~ 5-day forecast cards below.
 
 * sidebar or section displaying favorite cities as clickable cards to switch between them. 
 

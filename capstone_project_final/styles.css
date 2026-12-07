@@ -1,0 +1,119 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #222;
+    background-color: #dbeafe;
+}
+
+.site-header {
+    padding: 1rem 1.5rem;
+/* what does this mean? More specifically rem? */
+/* rem stands for "root em" and is a relative unit of measurement in CSS.
+   1rem is equal to the font-size of the root element (usually <html>).
+   So, padding: 1rem 1.5rem; means 1rem padding on top and bottom,
+   and 1.5rem padding on left and right, relative to the root font-size. */
+   background-color: #1e3a8a;
+   color: #fff;
+   text-align: center;
+}
+
+.site-header h1 {
+    margin: 0;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+    /* grid-template-columns defines the column structure of the grid.
+       minmax(0, 2fr) means the first column will take up at least 0 space and at most 2 fractions of the available space.
+       minmax(220px, 1fr) means the second column will take up at least 220px and at most 1 fraction of the available space. */
+    gap: 1rem;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+        /* When the viewport width is 768px or less, the dashboard layout will switch to a single column layout. So a fraction? */
+        /* 1fr means the column will take up 1 fraction of the available space, which in this case is the entire width since there's only one column. */
+    }
+}
+
+
+.search-city {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: #fff;
+    border-radius: 0.75rem;
+}
+
+.search-city label {
+    flex-basis: 100%;
+    font-weight: bold;
+}
+
+.search-city input {
+    flex: 1;
+    min-width: 12rem;
+    padding: 0.75rem;
+    border: 1px solid #9ca3af;
+    border-radius: 0.5rem;
+    font: inherit;
+}
+
+.search-city button {
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: #1e3a8a;
+    color: #fff;
+    cursor: pointer;
+}
+
+#current-weather,
+#forecast,
+#favorites {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #fff;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    /* What does rgba mean? */
+    /* rgba stands for "red, green, blue, alpha".
+       It is a way to define colors in CSS with an optional alpha (opacity) value.
+       For example, rgba(0, 0, 0, 0.1) means black with 10% opacity. */
+}
+
+.forecast-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* repeat(auto-fit, minmax(200px, 1fr)) means the grid will automatically fit as many columns as possible,
+       each with a minimum width of 200px and a maximum of 1 fraction of the available space. */
+    gap: 1rem;
+}
+
+.forecast-card {
+    padding: 0.75rem;
+    background-color: #eff6ff;
+    border-radius: 0.5rem;
+    text-align: center;
+}
+
+.forecast-card h3,
+.forecast-card p {
+    margin: 0.25rem 0;
+}
