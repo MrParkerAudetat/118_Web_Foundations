@@ -20,14 +20,17 @@ async function fetchWeather(city) {
 
 let currentCity = null;
 
+let lastLoadedCity = null;
+
 async function loadCity(city) {
     searchMessage.textContent = `Searching for weather in ${city}...`;
     try {
         const weatherData = await fetchWeather(city);
-        renderWeather(weatherData);
         const forecastData = await fetchForecast(city);
+        renderWeather(weatherData);
         renderForecast(groupForecastByDate(forecastData));
         currentCity = weatherData.name;
+        lastLoadedCity = city;
         searchMessage.textContent = "";
     } catch (error) {
         searchMessage.textContent = `Error: ${error.message}`;
@@ -71,7 +74,6 @@ function groupForecastByDate(forecastData) {
     const days = {};
 
     forecastData.list.forEach((entry) => {
-        // Shift the timestamp to local time.
         const local = new Date((entry.dt + forecastData.city.timezone) * 1000);
         const date = local.toISOString().slice(0, 10); // Extract MM-DD-YYYY
         const hourFromNoon = Math.abs(local.getUTCHours() - 12);
@@ -94,7 +96,7 @@ function groupForecastByDate(forecastData) {
         day.high = Math.max(day.high, entry.main.temp_max);
         day.low = Math.min(day.low, entry.main.temp_min);
 
-        //Use the entry closest to noon for description and icon
+       
         if (hourFromNoon < day.closestToNoon) {
             day.closestToNoon = hourFromNoon;
             day.description = entry.weather[0].description;
@@ -103,7 +105,7 @@ function groupForecastByDate(forecastData) {
     });
 
     return Object.values(days).slice(0, 5);
-    // What does slice(0, 5) do? It limits the forecast to the next 5 days.
+   
 }
 
 function renderForecast(dailyForecast) {
@@ -144,13 +146,8 @@ function saveFavorites() {
 }
 
 function renderFavorites() {
-    const list = document.querySelector("#favoritesList");
+    const list = document.querySelector("#favoritesCities");
     list.innerHTML = "";
-    favorites.forEach((city) => {
-        const item = document.createElement("li");
-        item.textContent = city;
-        list.appendChild(item);
-        // Maybe add the 3 lines above?
 
         if (favorites.length === 0) {
             const noFavorites = document.createElement("li");
@@ -170,13 +167,11 @@ function renderFavorites() {
             const removeButton = document.createElement("button");
             removeButton.type = "button";
             removeButton.textContent = "X";
-            removeButton.setAttribute("aria-label", `Remove ${city} from favorites`);
             removeButton.addEventListener("click", () => {
                 favorites = favorites.filter((favorite) => favorite !== city);
                 saveFavorites();
                 renderFavorites();
             })
-        })
 
         item.append(openButton, removeButton);
         list.append(item);
@@ -195,6 +190,18 @@ document.querySelector("#addFavoritesButton").addEventListener("click", () => {
     favorites.push(currentCity);
     saveFavorites();
     renderFavorites();
+});
+
+document.querySelector("#refreshWeather").addEventListener("click", () => {
+    if (!lastLoadedCity) {
+        searchMessage.textContent = "Search for a city first.";
+        return;
+    }
+    loadCity(lastLoadedCity);
+});
+
+document.querySelector("#darkModeToggle").addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
 });
 
 renderFavorites();

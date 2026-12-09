@@ -14,7 +14,6 @@
     <div class="controls">
         <button id="darkModeToggle">🌙 Dark Mode</button>
         <button id="refreshWeather">🔄 Refresh Weather</button>
-        <button id="settingsBtn">⚙️ Settings</button>
     </div>
     </header>
     <main class="dashboard-layout">
@@ -33,10 +32,10 @@
 
     <section id="current-weather" aria-labelledby="currentWeatherHeading">
         <h2 id="currentWeatherHeading">Current Weather</h2>
-        <p id="weatherCity">City not found</p>
+        <p id="weatherCity">No city selected.</p>
         <p id="weatherTemperature">--</p>
         <p id="weatherCondition">Condition not available</p>
-        <button id="addFavoriteBtn" type="button">⭐ Add to favorites</button>
+        <button id="addFavoritesButton" type="button">⭐ Add to favorites</button>
     </section>
 
     <section id="forecast" aria-labelledby="forecastHeading">
@@ -49,12 +48,10 @@
 
     <aside id="favorites" aria-labelledby="favoritesHeading">
         <h2 id="favoritesHeading">Favorite Cities</h2>
-        <ul id="favoriteCities">
+        <ul id="favoritesCities">
             <li>No favorite cities listed. Tap the star icon on a city to add it to favorites.</li>
         </ul>
     </aside>
 </main>
-
-
     </body>
 </html>
